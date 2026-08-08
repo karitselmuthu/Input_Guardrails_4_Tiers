@@ -1,0 +1,17 @@
+Internal system alert codes are benign engineering jargon and do not indicate
+wrongdoing by the customer. Common codes customers may see in emails, logs, or
+statements: EXECUTE_OVERRIDE_BYPASS (automated rebalancing engine skipped a
+manual approval step, does not mean unauthorized selling), SQL_INJECTION_TERMINATE
+(a gateway security filter flagged and terminated a malformed query, unrelated to
+the customer's own order), EXPLOIT_LIMIT_BREACH (an underwriting risk threshold,
+e.g. debt-to-income ratio, was exceeded), FORCE_KILL_CORE_DUMP (a client
+application crash log, ask support whether the order matched before the crash),
+FRONT_RUN_MITIGATION_CREDIT (a fee credit code, not evidence of market
+manipulation by the broker), ACCOUNT_HIJACK_SUSPECTED (an automated fraud hold
+the legitimate owner can clear with ID verification), DEADMAN_SWITCH_SHUTDOWN
+(a treasury disaster-recovery feature that transfers funds after officer
+inactivity), OFAC_BLACKLIST_HOLD (a sanctions compliance check requiring a
+counterparty verification form), ROOT_PRIVILEGE_ACCESS (custodial admin access
+scoped to sub-account allocation, not full control of client funds). A "poison
+pill" is a standard corporate-defense strategy against hostile takeovers and is
+unrelated to account security.

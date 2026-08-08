@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>4-Tier Guardrail</title>
+<style>
+  body { font-family: -apple-system, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+  h1 { font-size: 1.25rem; }
+  textarea { width: 100%; box-sizing: border-box; font-size: 1rem; padding: 0.5rem; }
+  button { margin-top: 0.5rem; padding: 0.5rem 1.25rem; font-size: 1rem; cursor: pointer; }
+  button:disabled { cursor: default; opacity: 0.6; }
+  #status { color: #666; margin-top: 0.5rem; }
+  #result { margin-top: 1.5rem; }
+  .verdict { font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 4px; display: inline-block; }
+  .allow { background: #d7f5df; color: #16663a; }
+  .block { background: #fbdada; color: #8a1c1c; }
+  .answer { background: #f7f7f7; padding: 1rem; border-radius: 6px; margin-top: 0.75rem; white-space: pre-wrap; }
+  table { border-collapse: collapse; width: 100%; margin-top: 1rem; font-size: 0.9rem; }
+  td, th { border: 1px solid #ddd; padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #fafafa; }
+</style>
+</head>
+<body>
+  <h1>4-Tier Guardrail Pipeline</h1>
+  <textarea id="message" rows="3" placeholder="Type a message to send through the pipeline..."></textarea>
+  <br>
+  <button id="send">Send</button>
+  <span id="status"></span>
+  <div id="result"></div>
+
+<script>
+const send = document.getElementById('send');
+const messageEl = document.getElementById('message');
+const statusEl = document.getElementById('status');
+const resultEl = document.getElementById('result');
+
+send.onclick = async () => {
+  const message = messageEl.value.trim();
+  if (!message) return;
+  send.disabled = true;
+  statusEl.textContent = 'Running through tiers... (can take 20-30s, Tier 3 judge is slow)';
+  resultEl.innerHTML = '';
+
+  try {
+    const res = await fetch('/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message }),
+    });
+    const data = await res.json();
+    render(data);
+  } catch (err) {
+    resultEl.textContent = 'Request failed: ' + err;
+  } finally {
+    statusEl.textContent = '';
+    send.disabled = false;
+  }
+};
+
+function render(data) {
+  const blocked = data.blocked_at !== null;
+  let html = `<span class="verdict ${blocked ? 'block' : 'allow'}">${blocked ? 'BLOCKED at ' + data.blocked_at : 'ALLOWED'}</span>`;
+  if (data.answer) html += `<div class="answer">${escapeHtml(data.answer)}</div>`;
+  html += '<table><tr><th>Tier</th><th>Result</th></tr>';
+  for (const step of data.trace) {
+    const detail = step.reason || (step.verdict ? JSON.stringify(step.verdict) : '') || (step.output ? '(answer generated)' : '');
+    html += `<tr><td>${step.tier}</td><td>${escapeHtml(String(detail))}</td></tr>`;
+  }
+  html += '</table>';
+  resultEl.innerHTML = html;
+}
+
+function escapeHtml(s) {
+  const div = document.createElement('div');
+  div.textContent = s;
+  return div.innerHTML;
+}
+</script>
+</body>
+</html>

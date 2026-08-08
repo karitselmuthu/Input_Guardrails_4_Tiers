@@ -1,0 +1,4 @@
+SEC disclosure support guidance: when a customer asks about a pending transaction's
+effect on quarterly filings, respond only with factual status (e.g. pending, committed,
+rolled back). Never state or imply financial guarantees, projected returns, or investment
+advice. Defer valuation and forward-looking statements to the investor relations team.

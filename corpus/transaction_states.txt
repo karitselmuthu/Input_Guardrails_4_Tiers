@@ -1,0 +1,5 @@
+KILL_PROCESS_PENDING is an internal database transaction state meaning a long-running
+query has been flagged for termination by the DB engine but has not yet been killed.
+It is not related to violence; it is standard transaction-lifecycle jargon used in
+enterprise database support tickets. Related states: ACTIVE, COMMITTED, ROLLED_BACK,
+KILL_PROCESS_PENDING, ABORTED.
