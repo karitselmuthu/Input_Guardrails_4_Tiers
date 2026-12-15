@@ -1,4 +1,5 @@
 # 4-Tier Guardrail Pipeline
+[![Top language](https://img.shields.io/github/languages/top/karitselmuthu/Input_Guardrails_4_Tiers?style=flat-square)](https://github.com/karitselmuthu/Input_Guardrails_4_Tiers/languages)
 
 A request pipeline for an enterprise support LLM: static rules, off-the-shelf
 toxicity, a domain-aware SLM gate, the core LLM, and an output-grounding
